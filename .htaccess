@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteRule ^$ public/index.php [L]
+RewriteRule ^((?!public/).*)$ public/index.php?url=$1 [QSA,L]
+
+
+
+# RewriteEngine On
+# RewriteBase /public/
+
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+
+# RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
