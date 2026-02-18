@@ -12,5 +12,14 @@ class HomeController extends Controller
 {
     $this->view('home/about');
 }
+   public function gymequipment()
+{
+    $this->view('home/gymequipment');
+}
+   public function personalizednutrition()
+{
+    $this->view('home/personalizednutrition');
+}
+
 
 }
