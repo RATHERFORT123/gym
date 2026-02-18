@@ -238,7 +238,10 @@
                     <div class="icon-box">
                         <i class="fas fa-dumbbell"></i>
                     </div>
-                    <h4>Modern Equipment</h4>
+                   
+    <a  href="<?= BASE_URL ?>/home/gymequipment"> <h4>Modern Gym Equipment</h4></a>
+
+
                     <p class="text-muted">Train with professional cardio and strength machines, maintained daily for peak campus performance.</p>
                 </div>
             </div>
@@ -247,7 +250,7 @@
                     <div class="icon-box">
                         <i class="fas fa-utensils"></i>
                     </div>
-                    <h4>Personalized Nutrition</h4>
+                     <a  href="<?= BASE_URL ?>/home/personalizednutrition"><h4>Personalized Nutrition</h4></a>
                     <p class="text-muted">Customized diet charts generated based on your real-time BMI and specific fitness goals.</p>
                 </div>
             </div>
