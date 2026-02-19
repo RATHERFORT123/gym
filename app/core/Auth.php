@@ -38,11 +38,11 @@ class Auth
     }
 
     /**
-     * Helper: is faculty?
+     * Helper: is staff?
      */
-    public static function isFaculty()
+    public static function isStaff()
     {
-        return isset($_SESSION['role']) && $_SESSION['role'] === 'faculty';
+        return isset($_SESSION['role']) && $_SESSION['role'] === 'staff';
     }
 
     /**

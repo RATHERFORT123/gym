@@ -94,7 +94,7 @@ $role = $_SESSION['role'] ?? 'admin';
             </ul>
 
             <!-- STUDENT -->
-            <?php if (($data['user_role'] == 'user' && $data['user_role'] != 'faculty')): ?>
+            <?php if (($data['user_role'] == 'user' && $data['user_role'] != 'staff')): ?>
                 <h6 class="text-uppercase text-muted small mb-2">
                     <i class="fas fa-university me-1"></i>Academic
                 </h6>
@@ -114,7 +114,7 @@ $role = $_SESSION['role'] ?? 'admin';
                 </ul>
             <?php endif; ?>
 
-            <!-- FACULTY -->
+            <!-- STAFF -->
             <?php if (($data['employee_code'] ?? false)): ?>
                 <h6 class="text-uppercase text-muted small mb-2">
                     <i class="fas fa-briefcase me-1"></i>Professional

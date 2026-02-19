@@ -51,7 +51,7 @@
                     <h5 class="text-white">Exclusive Access</h5>
                     <p class="text-secondary small">
                         Available only to institute
-                        <strong>students, faculty members, and alumni</strong>
+                        <strong>students, staff members, and alumni</strong>
                         to maintain a focused and disciplined environment.
                     </p>
                 </div>

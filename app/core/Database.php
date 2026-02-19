@@ -48,10 +48,11 @@ class Database
             name VARCHAR(100),
             email VARCHAR(100) UNIQUE,
             password VARCHAR(255),
-            role ENUM('admin','user','faculty') DEFAULT 'user',
+            role ENUM('admin','user','staff') DEFAULT 'user',
             is_verified BOOLEAN DEFAULT 0,
             is_active BOOLEAN DEFAULT 1,
             is_profile_complete BOOLEAN DEFAULT 0,
+
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
 
@@ -64,7 +65,8 @@ class Database
             college_year ENUM('1','2','3','4'),
             semester INT,
             branch VARCHAR(50),
-
+            status ENUM('regular','ex') DEFAULT 'regular',
+            enrollment_number VARCHAR(50) UNIQUE,
             department VARCHAR(100) NULL,
             position VARCHAR(100) NULL,
             subject_expert VARCHAR(150) NULL,
@@ -105,7 +107,7 @@ class Database
             plan_key VARCHAR(10) NOT NULL UNIQUE,
             name VARCHAR(100) NOT NULL,
             price_user DECIMAL(10,2) NOT NULL DEFAULT 0,
-            price_faculty DECIMAL(10,2) NOT NULL DEFAULT 0,
+            price_staff DECIMAL(10,2) NOT NULL DEFAULT 0,
             price_female DECIMAL(10,2) NOT NULL DEFAULT 0,
             duration_days INT NOT NULL DEFAULT 30,
             upi_id VARCHAR(100) DEFAULT NULL,
@@ -162,7 +164,7 @@ class Database
         CREATE TABLE IF NOT EXISTS attendance (
             id INT AUTO_INCREMENT PRIMARY KEY,
             user_id INT NOT NULL,
-            role ENUM('user','faculty') NOT NULL,
+            role ENUM('user','staff') NOT NULL,
             attendance_date DATE NOT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             UNIQUE KEY unique_attendance (user_id, attendance_date),
@@ -236,7 +238,7 @@ class Database
 
             // Add price_female to plans_master
             try {
-                self::$pdo->exec("ALTER TABLE plans_master ADD COLUMN price_female DECIMAL(10,2) NOT NULL DEFAULT 0 AFTER price_faculty");
+                self::$pdo->exec("ALTER TABLE plans_master ADD COLUMN price_female DECIMAL(10,2) NOT NULL DEFAULT 0 AFTER price_staff");
             } catch (Exception $e) { /* Column might already exist */ }
 
             // Add is_read to payments
@@ -279,6 +281,18 @@ class Database
                 self::$pdo->exec("UPDATE users u JOIN user_profiles up ON u.id = up.user_id SET u.is_profile_complete = 1");
             } catch (Exception $e) {}
 
+            // New fields for Staff Profile Update
+            try {
+                // Change status to VARCHAR to support Staff statuses (Teaching, Alumni, etc.) alongside Student statuses
+                self::$pdo->exec("ALTER TABLE user_profiles MODIFY COLUMN status VARCHAR(50) DEFAULT 'regular'");
+
+                self::$pdo->exec("ALTER TABLE user_profiles ADD COLUMN year_of_passing INT NULL");
+                self::$pdo->exec("ALTER TABLE user_profiles ADD COLUMN current VARCHAR(150) NULL");
+                self::$pdo->exec("ALTER TABLE user_profiles ADD COLUMN employee_name VARCHAR(100) NULL");
+            } catch (Exception $e) {
+                // Columns might already exist
+            }
+
         } catch (Exception $e) {}
 
         // ==========================
@@ -304,7 +318,7 @@ class Database
             if ($stmt->fetchColumn() == 0) {
                 foreach ($defaults as $d) {
                     $ins = self::$pdo->prepare(
-                        "INSERT INTO plans_master (plan_key,name,price_user,price_faculty,price_female,upi_id)
+                        "INSERT INTO plans_master (plan_key,name,price_user,price_staff,price_female,upi_id)
                          VALUES (?,?,?,?,?,?)"
                     );
                     $ins->execute([$d[0],$d[1],$d[2],$d[3],$d[4],defined('UPI_ID') ? UPI_ID : null]);

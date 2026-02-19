@@ -70,9 +70,9 @@ public function getProfile($userId)
     $exists = $stmt->fetch();
 
     // =========================
-    // FACULTY PROFILE
+    // STAFF PROFILE
     // =========================
-    if ($role === 'faculty') {
+    if ($role === 'staff') {
 
         if ($exists) {
             $sql = "UPDATE user_profiles SET
@@ -91,7 +91,11 @@ public function getProfile($userId)
                         blood_group = ?,
                         bmi_index = ?,
                         waist_size = ?,
-                        employee_code = ?
+                        employee_code = ?,
+                        status = ?,
+                        year_of_passing = ?,
+                        current = ?,
+                        employee_name = ?
                     WHERE user_id = ?";
         } else {
             $sql = "INSERT INTO user_profiles
@@ -99,8 +103,9 @@ public function getProfile($userId)
                      height_cm, weight_kg, fitness_goal,
                      department, position, subject_expert,
                      middle_name, gender, birth_date, blood_group,
-                     bmi_index, waist_size, employee_code, user_id)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                     bmi_index, waist_size, employee_code, 
+                     status, year_of_passing, current, employee_name, user_id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         }
 
         $params = [
@@ -120,6 +125,10 @@ public function getProfile($userId)
             $data['bmi_index'] ?? null,
             $data['waist_size'] ?? null,
             $data['employee_code'] ?? null,
+            $data['status'] ?? null,
+            $data['year_of_passing'] ?? null,
+            $data['current'] ?? null,
+            $data['employee_name'] ?? null,
             $userId
         ];
     }
@@ -146,7 +155,8 @@ public function getProfile($userId)
                         birth_date = ?,
                         blood_group = ?,
                         bmi_index = ?,
-                        waist_size = ?
+                        waist_size = ?,
+                        status = ?
                     WHERE user_id = ?";
         } else {
             $sql = "INSERT INTO user_profiles
@@ -155,8 +165,8 @@ public function getProfile($userId)
                      college_year, semester, branch,
                      height_cm, weight_kg, fitness_goal,
                      middle_name, gender, birth_date, blood_group,
-                     bmi_index, waist_size, user_id)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                     bmi_index, waist_size, status, user_id)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         }
 
         $params = [
@@ -176,6 +186,7 @@ public function getProfile($userId)
             $data['blood_group'] ?? null,
             $data['bmi_index'] ?? null,
             $data['waist_size'] ?? null,
+            $data['status'] ?? 'regular',
             $userId
         ];
     }
@@ -214,9 +225,9 @@ public function getProfile($userId)
 //     $exists = $stmt->fetch();
 
 //     // =========================
-//     // FACULTY PROFILE
+//     // STAFF PROFILE
 //     // =========================
-//     if ($role === 'faculty') {
+//     if ($role === 'staff') {
 
 //         if ($exists) {
 //             $sql = "UPDATE user_profiles SET
@@ -464,14 +475,14 @@ public function generateLoginId()
         return $stmt->fetchColumn();
     }
 
-    public function getPaginatedFaculty($limit, $offset, $search = '')
+    public function getPaginatedStaff($limit, $offset, $search = '')
     {
         $sql = "
             SELECT u.id, u.name, u.email, u.role, u.is_active, 
                    p.fitness_goal, p.height_cm, p.weight_kg, p.department 
             FROM users u 
             LEFT JOIN user_profiles p ON u.id = p.user_id 
-            WHERE u.role = 'faculty'
+            WHERE u.role = 'staff'
         ";
 
         $params = [];
@@ -496,9 +507,9 @@ public function generateLoginId()
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function getTotalFacultyCount($search = '')
+    public function getTotalStaffCount($search = '')
     {
-        $sql = "SELECT COUNT(*) FROM users u WHERE u.role = 'faculty'";
+        $sql = "SELECT COUNT(*) FROM users u WHERE u.role = 'staff'";
         $params = [];
         
         if (!empty($search)) {

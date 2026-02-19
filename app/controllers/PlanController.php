@@ -4,7 +4,7 @@ class PlanController extends Controller
 {
     public function index()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $planModel = $this->model('Plan');
         $plan = $planModel->getUserPlan($_SESSION['user_id']);

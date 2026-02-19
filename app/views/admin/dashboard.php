@@ -23,7 +23,7 @@
                 <div class="card-body text-center">
                     <h1 class="display-4 text-success">💳</h1>
                     <h5 class="card-title">Manage Plans & Prices</h5>
-                    <p class="card-text text-muted">Edit plan prices for users and faculty.</p>
+                    <p class="card-text text-muted">Edit plan prices for users and staff.</p>
                     <a href="<?= BASE_URL ?>/admin/plans" class="btn btn-success">Manage Plans</a>
                 </div>
             </div>
@@ -53,15 +53,15 @@
             </div>
         </div>
 
-        <!-- Manage Faculty (Placeholder) -->
+        <!-- Manage Staff (Placeholder) -->
        <div class="col-md-4">
     <div class="card shadow h-100">
         <div class="card-body text-center">
             <h1 class="display-4 text-secondary">👨‍🏫</h1>
-            <h5 class="card-title">Manage Faculty</h5>
-            <p class="card-text text-muted">View and manage faculty members.</p>
-            <a href="<?= BASE_URL ?>/admin/faculty" class="btn btn-secondary">
-                Go to Faculty
+            <h5 class="card-title">Manage Staff</h5>
+            <p class="card-text text-muted">View and manage staff members.</p>
+            <a href="<?= BASE_URL ?>/admin/staff" class="btn btn-secondary">
+                Go to Staff
             </a>
         </div>
     </div>
@@ -124,8 +124,8 @@
     <div class="col-md-4">
         <div class="card text-center shadow">
             <div class="card-body">
-                <h5>Total Faculty</h5>
-                <h2><?= $stats['total_faculty'] ?></h2>
+                <h5>Total Staff</h5>
+                <h2><?= $stats['total_staff'] ?></h2>
             </div>
         </div>
     </div>  

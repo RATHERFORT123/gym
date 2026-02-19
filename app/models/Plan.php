@@ -32,26 +32,26 @@ class Plan extends Model
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function updateMasterPrice($planKey, $priceUser, $priceFaculty)
+    public function updateMasterPrice($planKey, $priceUser, $priceStaff)
     {
-        $stmt = $this->db->prepare("UPDATE plans_master SET price_user = ?, price_faculty = ? WHERE plan_key = ?");
-        return $stmt->execute([$priceUser, $priceFaculty, $planKey]);
+        $stmt = $this->db->prepare("UPDATE plans_master SET price_user = ?, price_staff = ? WHERE plan_key = ?");
+        return $stmt->execute([$priceUser, $priceStaff, $planKey]);
     }
 
-    public function updateMasterDetails($planKey, $priceUser, $priceFaculty, $upiId, $priceFemale = 0)
+    public function updateMasterDetails($planKey, $priceUser, $priceStaff, $upiId, $priceFemale = 0)
     {
-        $stmt = $this->db->prepare("UPDATE plans_master SET price_user = ?, price_faculty = ?, price_female = ?, upi_id = ? WHERE plan_key = ?");
-        return $stmt->execute([$priceUser, $priceFaculty, $priceFemale, $upiId, $planKey]);
+        $stmt = $this->db->prepare("UPDATE plans_master SET price_user = ?, price_staff = ?, price_female = ?, upi_id = ? WHERE plan_key = ?");
+        return $stmt->execute([$priceUser, $priceStaff, $priceFemale, $upiId, $planKey]);
     }
 
     public function addMasterPlan($data)
     {
-        $stmt = $this->db->prepare("INSERT INTO plans_master (plan_key, name, price_user, price_faculty, price_female, duration_days, upi_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO plans_master (plan_key, name, price_user, price_staff, price_female, duration_days, upi_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
         return $stmt->execute([
             $data['plan_key'],
             $data['name'],
             $data['price_user'],
-            $data['price_faculty'],
+            $data['price_staff'],
             $data['price_female'] ?? 0,
             $data['duration_days'] ?? 30,
             $data['upi_id'] ?? null
@@ -60,12 +60,12 @@ class Plan extends Model
 
     public function updateMasterFull($id, $data)
     {
-        $stmt = $this->db->prepare("UPDATE plans_master SET plan_key = ?, name = ?, price_user = ?, price_faculty = ?, price_female = ?, duration_days = ?, upi_id = ? WHERE id = ?");
+        $stmt = $this->db->prepare("UPDATE plans_master SET plan_key = ?, name = ?, price_user = ?, price_staff = ?, price_female = ?, duration_days = ?, upi_id = ? WHERE id = ?");
         return $stmt->execute([
             $data['plan_key'],
             $data['name'],
             $data['price_user'],
-            $data['price_faculty'],
+            $data['price_staff'],
             $data['price_female'] ?? 0,
             $data['duration_days'] ?? 30,
             $data['upi_id'] ?? null,
@@ -83,7 +83,7 @@ class Plan extends Model
     {
         $p = $this->getMasterPlan($planKey);
         if (!$p) return 0;
-        if ($role === 'faculty') return $p['price_faculty'];
+        if ($role === 'staff') return $p['price_staff'];
         return $p['price_user'];
     }
 

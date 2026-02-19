@@ -27,7 +27,7 @@
                     <h3 class="text-warning mb-0">Manage Plans & Prices</h3>
                     <!-- <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#planModal" onclick="prepareAdd()">+ Add New Plan</button> -->
                 </div>
-                <p class="text-muted">Set separate prices for regular users and faculty.</p>
+                <p class="text-muted">Set separate prices for regular users and staff.</p>
 
                 <table class="table table-dark table-striped">
                     <thead>
@@ -35,7 +35,7 @@
                             <th>Plan Key</th>
                             <th>Name</th>
                             <th>Price (User)</th>
-                            <th>Price (Faculty)</th>
+                            <th>Price (Staff)</th>
                             <th>Price (Female)</th>
                             <th>Validity</th>
                             <!-- <th>Unique UPI</th> -->
@@ -48,7 +48,7 @@
                                 <td><?= htmlspecialchars($p['plan_key']) ?></td>
                                 <td><?= htmlspecialchars($p['name']) ?></td>
                                 <td>₹<?= number_format($p['price_user']) ?></td>
-                                <td>₹<?= number_format($p['price_faculty']) ?></td>
+                                <td>₹<?= number_format($p['price_staff']) ?></td>
                                 <td>₹<?= number_format($p['price_female'] ?? 0) ?></td>
                                 <td><?= htmlspecialchars($p['duration_days']) ?> Days</td>
                                 <!-- <td><?= htmlspecialchars($p['upi_id'] ?? 'Default') ?></td> -->
@@ -107,8 +107,8 @@
                             <input type="number" name="price_user" id="planPriceUser" class="form-control" required placeholder="0.00">
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label class="form-label">Price (Faculty)</label>
-                            <input type="number" name="price_faculty" id="planPriceFaculty" class="form-control" required placeholder="0.00">
+                            <label class="form-label">Price (Staff)</label>
+                            <input type="number" name="price_staff" id="planPriceStaff" class="form-control" required placeholder="0.00">
                         </div>
                         <div class="col-md-4 mb-3">
                             <label class="form-label">Price (Female)</label>
@@ -163,7 +163,7 @@ function prepareAdd() {
     document.getElementById('planName').value = '';
     document.getElementById('planKey').value = '';
     document.getElementById('planPriceUser').value = '';
-    document.getElementById('planPriceFaculty').value = '';
+    document.getElementById('planPriceStaff').value = '';
     document.getElementById('planPriceFemale').value = '';
     document.getElementById('planDuration').value = '30';
     document.getElementById('planUpi').value = '';
@@ -175,7 +175,7 @@ function prepareEdit(plan) {
     document.getElementById('planName').value = plan.name;
     document.getElementById('planKey').value = plan.plan_key;
     document.getElementById('planPriceUser').value = plan.price_user;
-    document.getElementById('planPriceFaculty').value = plan.price_faculty;
+    document.getElementById('planPriceStaff').value = plan.price_staff;
     document.getElementById('planPriceFemale').value = plan.price_female || 0;
     document.getElementById('planDuration').value = plan.duration_days;
     document.getElementById('planUpi').value = plan.upi_id || '';

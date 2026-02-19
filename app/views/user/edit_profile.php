@@ -312,7 +312,7 @@
                 </div>
             </div>
 
-            <div class="form-group-section bg-light-subtle">
+            <div class="form-group-section">
                 <div class="section-headline">
                     <i class="fas fa-university"></i>
                     <span>College Records</span>
@@ -325,7 +325,15 @@
                 </div>
 
                 <div class="row g-3">
-                    <div class="col-md-4">
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="" >Select Status</option>
+                            <option value="regular" <?= ($profile['status'] ?? '') === 'regular' ? 'selected' : '' ?>>Regular</option>
+                            <option value="ex" <?= ($profile['status'] ?? '') === 'ex' ? 'selected' : '' ?>>Ex-Student</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
                         <label class="form-label">College Year</label>
                         <select name="college_year" class="form-select <?= isset($errors['college_year']) ? 'is-invalid' : '' ?>" required>
                             <option value="">Select Year</option>
@@ -335,12 +343,12 @@
                         </select>
                         <?php if (isset($errors['college_year'])): ?><div class="invalid-feedback"><?= $errors['college_year'] ?></div><?php endif; ?>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label">Semester</label>
                         <input type="number" name="semester" class="form-control <?= isset($errors['semester']) ? 'is-invalid' : '' ?>" min="1" max="8" value="<?= htmlspecialchars($profile['semester'] ?? '') ?>" required>
                         <?php if (isset($errors['semester'])): ?><div class="invalid-feedback"><?= $errors['semester'] ?></div><?php endif; ?>
                     </div>
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <label class="form-label">Branch</label>
                         <input type="text" name="branch" class="form-control <?= isset($errors['branch']) ? 'is-invalid' : '' ?>" placeholder="e.g. CS, IT" value="<?= htmlspecialchars($profile['branch'] ?? '') ?>" required>
                         <?php if (isset($errors['branch'])): ?><div class="invalid-feedback"><?= $errors['branch'] ?></div><?php endif; ?>
@@ -385,7 +393,7 @@
                 </div>
             </div>
 
-            <div class="form-group-section bg-light text-center">
+            <div class="form-group-section text-center">
                 <div class="d-grid gap-3 col-lg-6 mx-auto">
                     <button type="submit" class="btn btn-save-profile">
                         <i class="fas fa-check-circle me-2"></i>Save Fitness Profile
