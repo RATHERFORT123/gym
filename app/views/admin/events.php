@@ -121,7 +121,7 @@
                         <option value="inactive">Inactive (Draft)</option>
                         <option value="active">Active (Visible to Users)</option>
                     </select>
-                    <small class="text-muted">Active events will be displayed to users and faculty members.</small>
+                    <small class="text-muted">Active events will be displayed to users and staff members.</small>
                 </div>
             </div>
             <div class="modal-footer">
@@ -157,7 +157,7 @@
                         <option value="inactive">Inactive (Draft)</option>
                         <option value="active">Active (Visible to Users)</option>
                     </select>
-                    <small class="text-muted">Active events will be displayed to users and faculty members.</small>
+                    <small class="text-muted">Active events will be displayed to users and staff members.</small>
                 </div>
             </div>
             <div class="modal-footer">

@@ -2,14 +2,13 @@
 
 class PaymentController extends Controller
 {
-
     public function index()
     {
         // Set timezone to India to ensure 'today' is calculated correctly for the view
         date_default_timezone_set('Asia/Kolkata');
 
-        // Only allow logged-in users and faculty to view the plans page
-        Auth::role(['user', 'faculty']);
+        // Only allow logged-in users and staff to view the plans page
+        Auth::role(['user', 'staff']);
 
         $planModel = $this->model('Plan');
         $currentPlan = isset($_SESSION['user_id']) ? $planModel->getCurrentSubscription($_SESSION['user_id']) : null;
@@ -48,9 +47,9 @@ class PaymentController extends Controller
         // Sort plans by price based on user role and gender
         usort($plans, function($a, $b) use ($userGender) {
             $role = $_SESSION['role'] ?? 'user';
-            if ($role === 'faculty') {
-                $priceA = $a['price_faculty'];
-                $priceB = $b['price_faculty'];
+            if ($role === 'staff') {
+                $priceA = $a['price_staff'];
+                $priceB = $b['price_staff'];
             } elseif ($userGender === 'Female') {
                 $priceA = $a['price_female'];
                 $priceB = $b['price_female'];
@@ -106,8 +105,8 @@ class PaymentController extends Controller
         $userProfile = $userModel->getProfile($_SESSION['user_id']);
         $gender = $userProfile['gender'] ?? 'Male';
 
-        if ($role === 'faculty') {
-            $price = $planRow['price_faculty'];
+        if ($role === 'staff') {
+            $price = $planRow['price_staff'];
         } elseif ($role === 'user' && $gender === 'Female') {
             $price = $planRow['price_female'];
         } else {
@@ -175,8 +174,8 @@ class PaymentController extends Controller
         $userProfile = $userModel->getProfile($_SESSION['user_id']);
         $gender = $userProfile['gender'] ?? 'Male';
 
-        if ($role === 'faculty') {
-            $price = $planRow['price_faculty'];
+        if ($role === 'staff') {
+            $price = $planRow['price_staff'];
         } elseif ($role === 'user' && $gender === 'Female') {
             $price = $planRow['price_female'];
         } else {
@@ -364,8 +363,8 @@ class PaymentController extends Controller
             $userProfile = $userModel->getProfile($_SESSION['user_id']);
             $gender = $userProfile['gender'] ?? 'Male';
 
-            if ($role === 'faculty') {
-                $price = $planRow['price_faculty'];
+            if ($role === 'staff') {
+                $price = $planRow['price_staff'];
             } elseif ($role === 'user' && $gender === 'Female') {
                 $price = $planRow['price_female'];
             } else {
@@ -470,7 +469,7 @@ class PaymentController extends Controller
                     <p>We've received your transaction details for the plan <strong>" . htmlspecialchars($planMaster['name']) . "</strong>.</p>
                     <div style='background-color: #f8f9fa; padding: 15px; border-radius: 5px; margin: 20px 0;'>
                         <p style='margin: 5px 0;'><strong>Transaction ID (UTR):</strong> $utr</p>
-                        <p style='margin: 5px 0;'><strong>Amount Paid:</strong> ₹" . number_format($planMaster['price_user'] ?? $planMaster['price_faculty'] ?? 0, 2) . "</p>
+                        <p style='margin: 5px 0;'><strong>Amount Paid:</strong> ₹" . number_format($planMaster['price_user'] ?? $planMaster['price_staff'] ?? 0, 2) . "</p>
                         <p style='margin: 5px 0;'><strong>Status:</strong> Under Review</p>
                     </div>
                     <p>Our team is now verifying your payment. Your gym access and personalized plans will be activated as soon as the verification is complete.</p>

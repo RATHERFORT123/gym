@@ -1,7 +1,7 @@
 <?php include __DIR__ . '/../layouts/header.php'; ?>
 
 <div class="container mt-5">
-    <h2 class="mb-4">Faculty Attendance Overview</h2>
+    <h2 class="mb-4">Staff Attendance Overview</h2>
 
     <table class="table table-bordered table-hover">
         <thead class="table-dark">
@@ -12,7 +12,7 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($faculty as $f): ?>
+            <?php foreach ($staff as $f): ?>
                 <tr>
                     <td><?= htmlspecialchars($f['name']) ?></td>
                     <td>

@@ -4,13 +4,13 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $userModel = $this->model('User');
         $profile = $userModel->getProfile($_SESSION['user_id']);
 
         // ==========================
-        // BMI CALCULATION (user + faculty)
+        // BMI CALCULATION (user + staff)
         // ==========================
         $bmi = null;
         $bmiCategory = '';
@@ -31,8 +31,8 @@ class ProfileController extends Controller
         // ==========================
         // ROLE BASED VIEW
         // ==========================
-        if ($_SESSION['role'] === 'faculty') {
-            $this->view('faculty/profile', [
+        if ($_SESSION['role'] === 'staff') {
+            $this->view('staff/profile', [
                 'profile' => $profile,
                 'bmi' => $bmi,
                 'bmiCategory' => $bmiCategory
@@ -48,15 +48,15 @@ class ProfileController extends Controller
 
     public function edit()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $profile = $this->model('User')->getProfile($_SESSION['user_id']);
 
         // ==========================
         // ROLE BASED EDIT VIEW
         // ==========================
-        if ($_SESSION['role'] === 'faculty') {
-            $this->view('faculty/edit_profile', ['profile' => $profile]);
+        if ($_SESSION['role'] === 'staff') {
+            $this->view('staff/edit_profile', ['profile' => $profile]);
         } else {
             $this->view('user/edit_profile', ['profile' => $profile]);
         }
@@ -64,7 +64,7 @@ class ProfileController extends Controller
 
     public function update()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -157,7 +157,6 @@ class ProfileController extends Controller
                 }
 
                 if ($src) {
-
                     $width = imagesx($src);
                     $height = imagesy($src);
                     $size = min($width, $height);
@@ -175,7 +174,6 @@ class ProfileController extends Controller
                         300, 300,
                         $size, $size
                     );
-
 
                     // ✅ Save and check success
                     if (imagejpeg($dst, $uploadPath, 90)) {
@@ -206,21 +204,25 @@ class ProfileController extends Controller
                         }
                     }
 
-
                     // ==========================
-                    // FACULTY PROFILE DATA
+                    // STAFF PROFILE DATA
                     // ==========================
-                    if ($role === 'faculty') {
+                    if ($role === 'staff') {
+                        // Staff Specific Required Fields
+                        $status = $_POST['status'] ?? '';
+                        $staffRequired = ['department' => 'Department'];
 
-                        // Faculty Specific Required Fields
-                        $facultyRequired = [
-                            'department' => 'Department',
-                            'position' => 'Position',
-                            'subject_expert' => 'Subject Expert',
-                            'employee_code' => 'Employee Code'
-                        ];
+                        if (in_array($status, ['Teaching', 'Non-teaching', 'Family Member'])) {
+                            $staffRequired['position'] = 'Position';
+                            $staffRequired['employee_code'] = 'Employee Code';
+                            if ($status !== 'Family Member') {
+                                $staffRequired['subject_expert'] = 'Subject Expert';
+                            } else {
+                                $staffRequired['employee_name'] = 'Name of Employee';
+                            }
+                        }
 
-                        foreach ($facultyRequired as $key => $label) {
+                        foreach ($staffRequired as $key => $label) {
                             if (empty($_POST[$key])) {
                                 $errors[$key] = "$label is required.";
                             }
@@ -256,7 +258,11 @@ class ProfileController extends Controller
                             'subject_expert' => $_POST['subject_expert'] ?? '',
                             'bmi_index' => $bmiIndex,
                             'waist_size' => $_POST['waist_size'] ?? '',
-                            'employee_code' => $_POST['employee_code'] ?? ''
+                            'employee_code' => $_POST['employee_code'] ?? '',
+                            'status' => $_POST['status'] ?? '',
+                            'year_of_passing' => $_POST['year_of_passing'] ?? '',
+                            'current' => $_POST['current'] ?? '',
+                            'employee_name' => $_POST['employee_name'] ?? ''
                         ];
                         if (!empty($photoName)) {
                             $updateData['profile_photo'] = $photoName;
@@ -274,13 +280,18 @@ class ProfileController extends Controller
                             'enrollment_number' => 'Enrollment Number',
                             'college_year' => 'College Year',
                             'semester' => 'Semester',
-                            'branch' => 'Branch'
+                            'branch' => 'Branch',
+                            'status' => 'Status'
                         ];
 
                         foreach ($studentRequired as $key => $label) {
                             if (empty($_POST[$key])) {
                                 $errors[$key] = "$label is required.";
                             }
+                        }
+
+                        if (!empty($_POST['status']) && !in_array($_POST['status'], ['regular', 'ex'])) {
+                            $errors['status'] = "Invalid status selected.";
                         }
 
                         $height = $_POST['height'] ?? '';
@@ -315,7 +326,8 @@ class ProfileController extends Controller
                             'weight' => $weight,
                             'fitness_goal' => $_POST['fitness_goal'] ?? '',
                             'bmi_index' => $bmiIndex,
-                            'waist_size' => $_POST['waist_size'] ?? ''
+                            'waist_size' => $_POST['waist_size'] ?? '',
+                            'status' => $_POST['status'] ?? null
                         ];
                         if (!empty($photoName)) {
                             $updateData['profile_photo'] = $photoName;
@@ -330,7 +342,7 @@ class ProfileController extends Controller
                         $user = $this->model('User')->getById($_SESSION['user_id']);
                         $data['email'] = $user['email'] ?? '';
 
-                        $viewName = ($role === 'faculty') ? 'faculty/edit_profile' : 'user/edit_profile';
+                        $viewName = ($role === 'staff') ? 'staff/edit_profile' : 'user/edit_profile';
                         $this->view($viewName, [
                             'profile' => $data,
                             'errors' => $errors

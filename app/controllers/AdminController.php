@@ -22,7 +22,7 @@ public function dashboard()
 
     $stats = [
         'total_users'      => $userModel->countByRole('user'),
-        'total_faculty'    => $userModel->countByRole('faculty'),
+        'total_staff'      => $userModel->countByRole('staff'),
         'today_attendance' => $attendanceModel->getTodayCount()
     ];
 
@@ -64,7 +64,7 @@ public function dashboard()
         ]);
     }
 
-    public function faculty()
+    public function staff()
     {
         Auth::role(['admin']);
 
@@ -79,12 +79,12 @@ public function dashboard()
         if ($page < 1) $page = 1;
         $offset = ($page - 1) * $limit;
 
-        $faculty = $userModel->getPaginatedFaculty($limit, $offset, $search);
-        $totalFaculty = $userModel->getTotalFacultyCount($search);
-        $totalPages = ceil($totalFaculty / $limit);
+        $staff = $userModel->getPaginatedStaff($limit, $offset, $search);
+        $totalStaff = $userModel->getTotalStaffCount($search);
+        $totalPages = ceil($totalStaff / $limit);
 
-        $this->view('admin/faculty', [
-            'users' => $faculty,
+        $this->view('admin/staff', [
+            'users' => $staff,
             'currentPage' => $page,
             'totalPages' => $totalPages,
             'limit' => $limit,
@@ -93,7 +93,7 @@ public function dashboard()
     }
 
     // ==========================
-    // DELETE USER / FACULTY
+    // DELETE USER / STAFF
     // ==========================
     public function deleteUser($id)
     {
@@ -135,8 +135,8 @@ public function dashboard()
         $userModel = $this->model('User');
         $user = $userModel->getProfile($userId);
 
-        // Optional safety: prevent assigning plan to faculty
-        if ($user && ($user['role'] ?? '') === 'faculty') {
+        // Optional safety: prevent assigning plan to staff
+        if ($user && ($user['role'] ?? '') === 'staff') {
             header("Location: " . BASE_URL . "/admin/users");
             exit;
         }
@@ -599,7 +599,7 @@ public function verifyPayment($id)
 
     // 6. Send Email
     try {
-        $subject = "Membership Activated! Welcome to SGSIT Gym";
+        $subject = "Membership Activated! Welcome to Gymnasium Legend 1986";
         $message = "
         <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #eee; border-radius: 10px;'>
             <h2 style='color: #198754;'>Payment Verified!</h2>
@@ -616,7 +616,7 @@ public function verifyPayment($id)
                 <a href='" . BASE_URL . "/user/dashboard' style='background-color: #198754; color: white; padding: 12px 25px; text-decoration: none; border-radius: 5px; font-weight: bold;'>View My Dashboard</a>
             </div>
             <hr style='border: 0; border-top: 1px solid #eee; margin-top: 30px;'>
-            <p style='font-size: 0.8rem; color: #999; text-align: center;'>SGSIT Gym Management System</p>
+            <p style='font-size: 0.8rem; color: #999; text-align: center;'>Gymnasium Legend 1986 Management System</p>
         </div>
         ";
         Mailer::send($payment['user_email'], $subject, $message);
@@ -651,7 +651,7 @@ public function verifyPayment($id)
                 $payment = $stmt->fetch(PDO::FETCH_ASSOC);
 
                 if ($payment) {
-                    $subject = "Payment Rejected - SGSIT Gym";
+                    $subject = "Payment Rejected - Gymnasium Legend 1986";
                     $message = "Hello " . htmlspecialchars($payment['name']) . ",<br><br>Your payment for <strong>" . htmlspecialchars($payment['plan_name']) . "</strong> has been rejected.<br><br><strong>Reason:</strong> " . nl2br(htmlspecialchars($reason)) . "<br><br>Please check your transaction details and try again.";
                     Mailer::send($payment['email'], $subject, $message);
                 }
@@ -687,12 +687,12 @@ public function verifyPayment($id)
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $plan_key = $_POST['plan_key'] ?? null;
             $price_user = $_POST['price_user'] ?? 0;
-            $price_faculty = $_POST['price_faculty'] ?? 0;
+            $price_staff = $_POST['price_staff'] ?? 0;
             $price_female = $_POST['price_female'] ?? 0;
 
             if ($plan_key) {
                 $upi_id = $_POST['upi_id'] ?? null;
-                $this->model('Plan')->updateMasterDetails($plan_key, $price_user, $price_faculty, $upi_id, $price_female);
+                $this->model('Plan')->updateMasterDetails($plan_key, $price_user, $price_staff, $upi_id, $price_female);
             }
         }
         header("Location: " . BASE_URL . "/admin/plans");
@@ -735,7 +735,7 @@ public function verifyPayment($id)
                 'plan_key' => $_POST['plan_key'],
                 'name' => $_POST['name'],
                 'price_user' => $_POST['price_user'],
-                'price_faculty' => $_POST['price_faculty'],
+                'price_staff' => $_POST['price_staff'],
                 'price_female' => $_POST['price_female'] ?? 0,
                 'duration_days' => $_POST['duration_days'] ?? 30,
                 'upi_id' => !empty($_POST['upi_id']) ? $_POST['upi_id'] : null
@@ -818,138 +818,137 @@ public function verifyPayment($id)
     }
 
 
-   public function attendance($userId)
-{
-    Auth::role(['admin']);
+    public function attendance($userId)
+    {
+        Auth::role(['admin']);
 
-    $attendanceModel = $this->model('Attendance');
-    $userModel = $this->model('User');
+        $attendanceModel = $this->model('Attendance');
+        $userModel = $this->model('User');
 
-    // basic user info
-    $user = $userModel->getById($userId);
+        // basic user info
+        $user = $userModel->getById($userId);
 
-    // profile info (optional use)
-    $profile = $userModel->getProfile($userId);
+        // profile info (optional use)
+        $profile = $userModel->getProfile($userId);
 
-    // attendance records
-    $records = $attendanceModel->getByUser($userId);
+        // attendance records
+        $records = $attendanceModel->getByUser($userId);
 
-    $this->view('admin/attendance', [
-        'user' => $user,
-        'profile' => $profile,
-        'records' => $records
-    ]);
-}
-public function facultyAttendance()
-{
-    Auth::role(['admin']);
-
-    $attendanceModel = $this->model('Attendance');
-    $userModel = $this->model('User');
-
-    $faculty = $userModel->getUsersByRole('faculty');
-
-    $this->view('admin/faculty_attendance', [
-        'faculty' => $faculty
-    ]);
-}
-
-public function exportAttendance($userId)
-{
-    Auth::role(['admin']);
-
-    $attendanceModel = $this->model('Attendance');
-    $userModel = $this->model('User');
-
-    $records = $attendanceModel->getByUser($userId);
-    $user = $userModel->getById($userId);
-
-    // Excel
-    $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
-    $sheet = $spreadsheet->getActiveSheet();
-
-    // Header row
-    $sheet->setCellValue('A1', 'Date');
-    $sheet->setCellValue('B1', 'Role');
-    $sheet->setCellValue('C1', 'Marked At');
-    $sheet->setCellValue('D1', 'Status');
-
-    // Data rows
-    $row = 2;
-    foreach ($records as $record) {
-        $sheet->setCellValue('A' . $row, $record['attendance_date']);
-        $sheet->setCellValue('B' . $row, ucfirst($record['role']));
-        $sheet->setCellValue('C' . $row, $record['created_at']);
-        $sheet->setCellValue('D' . $row, 'Present');
-        $row++;
+        $this->view('admin/attendance', [
+            'user' => $user,
+            'profile' => $profile,
+            'records' => $records
+        ]);
     }
 
-    // File name
-    $filename = 'attendance_' . $user['name'] . '.xlsx';
+    public function staffAttendance()
+    {
+        Auth::role(['admin']);
 
-    // Download headers
-    header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
-    header('Content-Disposition: attachment; filename="' . $filename . '"');
-    header('Cache-Control: max-age=0');
+        $attendanceModel = $this->model('Attendance');
+        $userModel = $this->model('User');
 
-    $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
-    $writer->save('php://output');
-    exit;
-}
+        $staff = $userModel->getUsersByRole('staff');
 
-public function attendanceCalendar($userId)
-{
-    Auth::role(['admin']);
+        $this->view('admin/staff_attendance', [
+            'staff' => $staff
+        ]);
+    }
 
-    $month = $_GET['month'] ?? date('Y-m');
+    public function exportAttendance($userId)
+    {
+        Auth::role(['admin']);
 
-    $attendanceModel = $this->model('Attendance');
-    $userModel = $this->model('User');
+        $attendanceModel = $this->model('Attendance');
+        $userModel = $this->model('User');
 
-    $dates = $attendanceModel->getMonthlyByUser($userId, $month);
-    $user  = $userModel->getById($userId);
+        $records = $attendanceModel->getByUser($userId);
+        $user = $userModel->getById($userId);
 
-    $this->view('admin/attendance_calendar', [
-        'user' => $user,
-        'month' => $month,
-        'dates' => $dates
-    ]);
-}
+        // Excel
+        $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
 
+        // Header row
+        $sheet->setCellValue('A1', 'Date');
+        $sheet->setCellValue('B1', 'Role');
+        $sheet->setCellValue('C1', 'Marked At');
+        $sheet->setCellValue('D1', 'Status');
 
-// public function exportAttendance($userId)
-// {
-//     Auth::role(['admin']);
+        // Data rows
+        $row = 2;
+        foreach ($records as $record) {
+            $sheet->setCellValue('A' . $row, $record['attendance_date']);
+            $sheet->setCellValue('B' . $row, ucfirst($record['role']));
+            $sheet->setCellValue('C' . $row, $record['created_at']);
+            $sheet->setCellValue('D' . $row, 'Present');
+            $row++;
+        }
 
-//     $attendanceModel = $this->model('Attendance');
-//     $records = $attendanceModel->getByUser($userId);
+        // File name
+        $filename = 'attendance_' . $user['name'] . '.xlsx';
 
-//     header('Content-Type: text/csv');
-//     header('Content-Disposition: attachment; filename="attendance_'.$userId.'.csv"');
+        // Download headers
+        header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+        header('Cache-Control: max-age=0');
 
-//     $output = fopen('php://output', 'w');
+        $writer = new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($spreadsheet);
+        $writer->save('php://output');
+        exit;
+    }
 
-//     fputcsv($output, ['Date', 'Role', 'Marked At']);
+    public function attendanceCalendar($userId)
+    {
+        Auth::role(['admin']);
 
-//     foreach ($records as $row) {
-//         fputcsv($output, [
-//             $row['attendance_date'],
-//             $row['role'],
-//             $row['created_at']
-//         ]);
-//     }
+        $month = $_GET['month'] ?? date('Y-m');
 
-//     fclose($output);
-//     exit;
-// }
+        $attendanceModel = $this->model('Attendance');
+        $userModel = $this->model('User');
 
+        $dates = $attendanceModel->getMonthlyByUser($userId, $month);
+        $user  = $userModel->getById($userId);
 
+        $this->view('admin/attendance_calendar', [
+            'user' => $user,
+            'month' => $month,
+            'dates' => $dates
+        ]);
+    }
+
+    // public function exportAttendance($userId)
+    // {
+    //     Auth::role(['admin']);
+
+    //     $attendanceModel = $this->model('Attendance');
+    //     $records = $attendanceModel->getByUser($userId);
+
+    //     header('Content-Type: text/csv');
+    //     header('Content-Disposition: attachment; filename="attendance_'.$userId.'.csv"');
+
+    //     $output = fopen('php://output', 'w');
+
+    //     fputcsv($output, ['Date', 'Role', 'Marked At']);
+
+    //     foreach ($records as $row) {
+    //         fputcsv($output, [
+    //             $row['attendance_date'],
+    //             $row['role'],
+    //             $row['created_at']
+    //         ]);
+    //     }
+
+    //     fclose($output);
+    //     exit;
+    // }
 
     public function qr_attendance()
     {
         Auth::role(['admin']);
         $this->view('admin/qr_attendance');
     }
+
     public function getNotifications()
     {
         Auth::role(['admin']);

@@ -4,7 +4,7 @@ class UserController extends Controller
 {
     public function dashboard()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         // Fetch current subscription and days left
         $planModel = $this->model('Plan');

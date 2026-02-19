@@ -203,38 +203,36 @@
 
 <div class="container profile-container">
     <div class="profile-card">
-        <div class="mb-4 text-center">
-    <form method="post" action="<?= BASE_URL ?>/profile/update" enctype="multipart/form-data" class="p-0">
-    
-    <label class="form-label d-block mb-3">Profile Photo</label>
+        <form method="post" action="<?= BASE_URL ?>/profile/update" enctype="multipart/form-data" class="p-0">
+            <div class="mb-4 text-center">
+                
+                <label class="form-label d-block mb-3">Profile Photo</label>
 
-    <div class="profile-photo-wrapper mx-auto">
-        <?php if (!empty($profile['profile_photo'])): ?>
-            <img id="photoPreview"
-                 src="<?= BASE_URL ?>/public/uploads/profile/<?= htmlspecialchars($profile['profile_photo']) ?>"
-                 class="profile-photo-img">
-        <?php else: ?>
-            <div id="photoPreview" class="profile-photo-placeholder">
-                <?= strtoupper(substr($profile['email'] ?? 'U', 0, 1)) ?>
+                <div class="profile-photo-wrapper mx-auto">
+                    <?php if (!empty($profile['profile_photo'])): ?>
+                        <img id="photoPreview"
+                            src="<?= BASE_URL ?>/public/uploads/profile/<?= htmlspecialchars($profile['profile_photo']) ?>"
+                            class="profile-photo-img">
+                    <?php else: ?>
+                        <div id="photoPreview" class="profile-photo-placeholder">
+                            <?= strtoupper(substr($profile['email'] ?? 'U', 0, 1)) ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <label for="profile_photo" class="photo-edit-icon">
+                        <i class="fas fa-camera"></i>
+                    </label>
+
+                    <input type="file" name="profile_photo" id="profile_photo"
+                        accept="image/png,image/jpeg,image/jpg" hidden>
+                    </div>
             </div>
-        <?php endif; ?>
 
-        <label for="profile_photo" class="photo-edit-icon">
-            <i class="fas fa-camera"></i>
-        </label>
+            <div class="card-header-premium">
+                <h2><i class="fas fa-id-card me-2"></i>Edit Profile</h2>
+                <p>Maintain your fitness identity at Gymnasium Legend 1986</p>
+            </div>   
 
-        <input type="file" name="profile_photo" id="profile_photo"
-               accept="image/png,image/jpeg,image/jpg" hidden>
-    </div>
-
-</div>
-        <div class="card-header-premium">
-            <h2><i class="fas fa-id-card me-2"></i>Edit Profile</h2>
-            <p>Maintain your fitness identity at SGSITS Gymnasium</p>
-        </div>
-
-       
-            
             <div class="form-section">
                 <div class="section-title">
                     <i class="fas fa-user"></i>
@@ -245,17 +243,17 @@
                     <div class="col-md-4">
                         <label class="form-label">First Name</label>
                         <input type="text" name="first_name" class="form-control" 
-                               value="<?= $profile['first_name'] ?? '' ?>" required pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Enter first name">
+                                value="<?= $profile['first_name'] ?? '' ?>" required pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Enter first name">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">Middle Name</label>
                         <input type="text" name="middle_name" class="form-control" 
-                               value="<?= $profile['middle_name'] ?? '' ?>" pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Optional">
+                                value="<?= $profile['middle_name'] ?? '' ?>" pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Optional">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">Last Name</label>
                         <input type="text" name="last_name" class="form-control" 
-                               value="<?= $profile['last_name'] ?? '' ?>" required pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Enter last name">
+                                value="<?= $profile['last_name'] ?? '' ?>" required pattern="[A-Za-z\s]+" title="Only alphabets allowed" placeholder="Enter last name">
                     </div>
 
                     <div class="col-md-4">
@@ -270,7 +268,7 @@
                     <div class="col-md-4">
                         <label class="form-label">Birth Date</label>
                         <input type="date" name="birth_date" class="form-control" 
-                               value="<?= $profile['birth_date'] ?? '' ?>">
+                                value="<?= $profile['birth_date'] ?? '' ?>">
                     </div>
                     <div class="col-md-4">
                         <label class="form-label">Blood Group</label>
@@ -289,7 +287,7 @@
                         <div class="input-group">
                             <span class="input-group-text bg-light border-2 border-end-0" style="border-radius: 12px 0 0 12px;">+91</span>
                             <input type="text" name="mobile_number" class="form-control" 
-                                   value="<?= $profile['mobile_number'] ?? '' ?>" required style="border-radius: 0 12px 12px 0;">
+                                    value="<?= $profile['mobile_number'] ?? '' ?>" required style="border-radius: 0 12px 12px 0;">
                         </div>
                     </div>
                 </div>
@@ -305,17 +303,17 @@
                     <div class="col-md-3">
                         <label class="form-label">Height (cm)</label>
                         <input type="number" step="0.01" name="height" class="form-control" 
-                               value="<?= $profile['height_cm'] ?? '' ?>" placeholder="e.g. 175">
+                                value="<?= $profile['height_cm'] ?? '' ?>" placeholder="e.g. 175">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Weight (kg)</label>
                         <input type="number" step="0.01" name="weight" class="form-control" 
-                               value="<?= $profile['weight_kg'] ?? '' ?>" placeholder="e.g. 70">
+                                value="<?= $profile['weight_kg'] ?? '' ?>" placeholder="e.g. 70">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Waist (inch)</label>
                         <input type="number" step="0.01" name="waist_size" class="form-control" 
-                               value="<?= $profile['waist_size'] ?? '' ?>" placeholder="Optional">
+                                value="<?= $profile['waist_size'] ?? '' ?>" placeholder="e.g. 32">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Fitness Goal</label>
@@ -338,19 +336,49 @@
                 </div>
 
                 <div class="row g-3">
-                    <div class="col-md-4">
+                    <!-- Status Field -->
+                    <div class="col-12">
+                        <label class="form-label">Status</label>
+                        <select name="status" id="staff_status" class="form-select" onchange="toggleStaffFields()" required>
+                            <option value="">Select Status</option>
+                            <option value="Teaching" <?= ($profile['status'] ?? '') == 'Teaching' ? 'selected' : '' ?>>Teaching</option>
+                            <option value="Non-teaching" <?= ($profile['status'] ?? '') == 'Non-teaching' ? 'selected' : '' ?>>Non-teaching</option>
+                            <option value="Family Member" <?= ($profile['status'] ?? '') == 'Family Member' ? 'selected' : '' ?>>Family Member</option>
+                            <option value="Alumni" <?= ($profile['status'] ?? '') == 'Alumni' ? 'selected' : '' ?>>Alumni</option>
+                        </select>
+                    </div>
+
+                    <!-- Employee Code (Teaching, Non-teaching, Family) -->
+                    <div class="col-md-4 field-emp-code">
                         <label class="form-label">Employee Code</label>
                         <input type="text" name="employee_code" class="form-control" 
-                               value="<?= $profile['employee_code'] ?? '' ?>" placeholder="e.g. EMP001">
+                                value="<?= $profile['employee_code'] ?? '' ?>" placeholder="e.g. EMP001">
                     </div>
-                    <div class="col-md-4">
+
+                    <!-- Employee Name (Family Member Only) -->
+                    <div class="col-md-4 field-emp-name" style="display:none;">
+                        <label class="form-label">Name of Employee</label>
+                        <input type="text" name="employee_name" class="form-control" 
+                                value="<?= $profile['employee_name'] ?? '' ?>" placeholder="Name of relative employee">
+                    </div>
+
+                    <!-- Department (Dropdown for all) -->
+                    <div class="col-md-4 field-dept">
                         <label class="form-label">Department</label>
-                        <input type="text" name="department" class="form-control" 
-                               value="<?= $profile['department'] ?? '' ?>" required placeholder="e.g. IT Department">
+                        <select name="department" class="form-select">
+                            <option value="">Select Department</option>
+                            <?php 
+                            $depts = ['CSE', 'EE', 'IT', 'CE', 'BM', 'IPE', 'MBA', 'MCA', 'Physics', 'Chemistry', 'Mathematics', 'Pharmacy', 'ME'];
+                            foreach ($depts as $dept): ?>
+                                <option value="<?= $dept ?>" <?= ($profile['department'] ?? '') == $dept ? 'selected' : '' ?>><?= $dept ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
-                    <div class="col-md-4">
+
+                    <!-- Position (Teaching, Non-teaching, Family) -->
+                    <div class="col-md-4 field-pos">
                         <label class="form-label">Position</label>
-                        <select name="position" class="form-select" required>
+                        <select name="position" class="form-select">
                             <option value="">Select Position</option>
                             <?php 
                             $positions = [
@@ -367,10 +395,25 @@
                             <?php endforeach; ?>
                         </select>
                     </div>
-                    <div class="col-12">
+
+                    <!-- Alumni Fields -->
+                    <div class="col-md-4 field-alumni" style="display:none;">
+                        <label class="form-label">Year of Passing</label>
+                        <input type="number" name="year_of_passing" class="form-control" 
+                                value="<?= $profile['year_of_passing'] ?? '' ?>" placeholder="YYYY">
+                    </div>
+
+                    <div class="col-md-4 field-alumni" style="display:none;">
+                        <label class="form-label">Current Status/Location</label>
+                        <input type="text" name="current" class="form-control" 
+                                value="<?= $profile['current'] ?? '' ?>" placeholder="e.g. Software Engineer at Google">
+                    </div>
+
+                    <!-- Subject Expert (Teaching, Non-teaching, Family) -->
+                    <div class="col-12 field-expert">
                         <label class="form-label">Subject/Area Expertise</label>
                         <input type="text" name="subject_expert" class="form-control" 
-                               value="<?= $profile['subject_expert'] ?? '' ?>" required placeholder="e.g. Data Structures, Maintenance">
+                                value="<?= $profile['subject_expert'] ?? '' ?>" placeholder="e.g. Data Structures, Maintenance">
                     </div>
                 </div>
             </div>
@@ -383,7 +426,6 @@
                     Cancel and Return
                 </a>
             </div>
-
         </form>
     </div>
 </div>
@@ -409,5 +451,39 @@ document.getElementById('profile_photo').addEventListener('change', function(e) 
 
     reader.readAsDataURL(file);
 });
+
+function toggleStaffFields() {
+    const status = document.getElementById('staff_status').value;
+    
+    // Elements
+    const empCode = document.querySelector('.field-emp-code');
+    const empName = document.querySelector('.field-emp-name');
+    const pos = document.querySelector('.field-pos');
+    const alumniFields = document.querySelectorAll('.field-alumni');
+    const expert = document.querySelector('.field-expert');
+
+    // Reset
+    empCode.style.display = 'none';
+    empName.style.display = 'none';
+    pos.style.display = 'none';
+    expert.style.display = 'none';
+    alumniFields.forEach(el => el.style.display = 'none');
+
+    if (status === 'Teaching' || status === 'Non-teaching' || status === 'Family Member') {
+        empCode.style.display = 'block';
+        pos.style.display = 'block';
+        
+        if (status === 'Family Member') {
+            empName.style.display = 'block';
+        } else {
+            expert.style.display = 'block';
+        }
+    } else if (status === 'Alumni') {
+        alumniFields.forEach(el => el.style.display = 'block');
+    }
+}
+
+// Run on load
+document.addEventListener('DOMContentLoaded', toggleStaffFields);
 </script>
 <?php include __DIR__ . '/../layouts/footer.php'; ?>

@@ -2,7 +2,7 @@
 
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2><?= $title ?? 'Manage Faculty' ?></h2>
+        <h2><?= $title ?? 'Manage Staff' ?></h2>
         <a href="<?= BASE_URL ?>/admin/dashboard" class="btn btn-secondary">
             Back to Dashboard
         </a>
@@ -10,7 +10,7 @@
 
     <div class="card shadow mb-4">
         <div class="card-body">
-            <form method="GET" action="<?= BASE_URL ?>/admin/faculty" class="row g-3 align-items-center">
+            <form method="GET" action="<?= BASE_URL ?>/admin/staff" class="row g-3 align-items-center">
                 <div class="col-md-4">
                     <div class="input-group">
                         <span class="input-group-text bg-dark text-white border-secondary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
@@ -31,7 +31,7 @@
                 </div>
                 <?php if (!empty($search)): ?>
                     <div class="col-md-2">
-                        <a href="<?= BASE_URL ?>/admin/faculty" class="btn btn-outline-secondary w-100">Clear Search</a>
+                        <a href="<?= BASE_URL ?>/admin/staff" class="btn btn-outline-secondary w-100">Clear Search</a>
                     </div>
                 <?php endif; ?>
             </form>
@@ -54,7 +54,7 @@
                     <tbody>
                         <?php if (empty($users)): ?>
                             <tr>
-                                <td colspan="5" class="text-center py-4 text-muted">No faculty members found.</td>
+                                <td colspan="5" class="text-center py-4 text-muted">No staff members found.</td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($users as $user): ?>
@@ -88,7 +88,7 @@
                                     <td>
                                        <div class="btn-group btn-group-sm">
 
-                                        <!-- ASSIGN PLAN (NOW ADDED FOR FACULTY) -->
+                                        <!-- ASSIGN PLAN (NOW ADDED FOR STAFF) -->
                                         <a href="<?= BASE_URL ?>/admin/assignPlan/<?= $user['id'] ?>"
                                         class="btn btn-primary btn-sm mb-3"
                                         title="Assign Plan">
@@ -103,7 +103,7 @@
                                             <button class="btn btn-warning btn-sm mb-3 confirm-action-btn" 
                                                     data-action="block"
                                                     data-url="<?= BASE_URL ?>/admin/toggleStatus/<?= $user['id'] ?>?status=0"
-                                                    data-title="Block Faculty"
+                                                    data-title="Block Staff"
                                                     data-message="Are you sure you want to deactivate '<?= htmlspecialchars($user['name']) ?>'?"
                                                     data-bs-toggle="modal" 
                                                     data-bs-target="#confirmActionModal">
@@ -119,7 +119,7 @@
                                         <button class="btn btn-danger btn-sm mb-3 confirm-action-btn" 
                                                 data-action="delete"
                                                 data-url="<?= BASE_URL ?>/admin/deleteUser/<?= $user['id'] ?>"
-                                                data-title="Delete Faculty"
+                                                data-title="Delete staff"
                                                 data-message="Are you sure you want to permanently delete '<?= htmlspecialchars($user['name']) ?>'? This action cannot be undone."
                                                 data-bs-toggle="modal" 
                                                 data-bs-target="#confirmActionModal">
@@ -140,9 +140,9 @@
             <!-- Pagination -->
             <?php if ($totalPages > 1): ?>
                 <?php 
-                $baseUrl = BASE_URL . "/admin/faculty?limit=" . $limit . "&search=" . urlencode($search);
+                $baseUrl = BASE_URL . "/admin/staff?limit=" . $limit . "&search=" . urlencode($search);
                 ?>
-                <nav aria-label="Faculty navigation" class="mt-4">
+                <nav aria-label="Staff navigation" class="mt-4">
                     <ul class="pagination justify-content-center">
                         <!-- Previous Page -->
                         <li class="page-item <?= ($currentPage <= 1) ? 'disabled' : '' ?>">

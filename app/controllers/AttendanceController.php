@@ -4,7 +4,7 @@ class AttendanceController extends Controller
 {    
     public function myAttendance()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $userId = $_SESSION['user_id'];
         if (!$userId) {
@@ -35,7 +35,7 @@ class AttendanceController extends Controller
 
     public function mark()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $userId = $_SESSION['user_id'];
         $role   = $_SESSION['role'];
@@ -63,7 +63,7 @@ class AttendanceController extends Controller
 
     public function qrMark()
     {
-        Auth::role(['user', 'faculty']);
+        Auth::role(['user', 'staff']);
 
         $userId = $_SESSION['user_id'];
         $role   = $_SESSION['role'];

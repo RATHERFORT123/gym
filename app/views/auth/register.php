@@ -238,12 +238,11 @@ body {
                     <form method="post" action="<?= BASE_URL ?>/auth/verifyOtp">
                         <div class="mb-4">
                             <label class="form-label">
-                                Enter OTP sent to your email
+                                Enter OTP sent to your email <?= htmlspecialchars($_SESSION['register']['email'] ?? '') ?>
                             </label>
                             <input type="number" name="otp"
                                    class="form-control otp-input"
-                                   placeholder="######" required>
-                        </div>
+                                   placeholder="Enter Otp" required autofocus> <br/>
 
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary btn-lg">
@@ -268,32 +267,16 @@ body {
                     <form method="post" action="<?= BASE_URL ?>/auth/sendOtp">
 
                         <div class="mb-3">
-                            <label class="form-label">Full Name</label>
-                            <input type="text" name="name"
-                                   class="form-control" required>
-                        </div>
-
-                        <div class="mb-3">
                             <label class="form-label">Email Address</label>
                             <input type="email" name="email"
-                                   class="form-control" required>
-                        </div>
-
-                        <div class="mb-3 password-wrap">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password"
-                                   id="password"
-                                   class="form-control" required>
-                            <span class="toggle-pass" id="togglePass">
-                                Show
-                            </span>
+                                   class="form-control" placeholder="Enter your email address" required>
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label">I am a:</label>
+                            <label class="form-label">User</label>
                             <select name="role" class="form-select">
                                 <option value="user">Student</option>
-                                <option value="faculty">Faculty</option>
+                                <option value="staff">Staff</option>
                             </select>
                         </div>
 
@@ -321,16 +304,6 @@ body {
 </div>
 
 <script>
-/* PASSWORD TOGGLE */
-const pass = document.getElementById('password');
-const toggle = document.getElementById('togglePass');
-if (toggle) {
-    toggle.onclick = () => {
-        pass.type = pass.type === 'password' ? 'text' : 'password';
-        toggle.textContent = pass.type === 'password' ? 'Show' : 'Hide';
-    };
-}
-
 /* THEME TOGGLE */
 const body = document.body;
 const themeBtn = document.getElementById('themeToggle');

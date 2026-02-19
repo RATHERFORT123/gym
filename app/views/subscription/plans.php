@@ -60,8 +60,8 @@
                 <?php $key = $p['plan_key']; ?>
                 <?php 
                     $displayPrice = $p['price_user'];
-                    if (isset($_SESSION['role']) && $_SESSION['role'] === 'faculty') {
-                        $displayPrice = $p['price_faculty'];
+                    if (isset($_SESSION['role']) && $_SESSION['role'] === 'staff') {
+                        $displayPrice = $p['price_staff'];
                     } elseif (isset($userGender) && $userGender === 'Female') {
                         $displayPrice = $p['price_female'];
                     }
@@ -75,8 +75,8 @@
                             <div class="card-front card-body p-4 text-center">
                                 <h4 class="text-warning mb-2"><?= htmlspecialchars($p['name']) ?></h4>
                                 <div class="mb-3 display-6">₹<?= number_format($displayPrice) ?></div>
-                                <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'faculty'): ?>
-                                    <div class="mb-3"><span class="badge bg-info text-dark">Faculty Price</span></div>
+                                <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'staff'): ?>
+                                    <div class="mb-3"><span class="badge bg-info text-dark">Staff Price</span></div>
                                 <?php elseif (isset($userGender) && $userGender === 'Female'): ?>
                                     <div class="mb-3"><span class="badge" style="background-color: #e83e8c;">Female Price</span></div>
                                 <?php endif; ?>
